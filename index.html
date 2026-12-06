@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Huurbaken – Wij kopen verhuurde woningen</title>
+<meta name="description" content="Huurbaken koopt verhuurde woningen en gebouwen rechtstreeks van eigenaren. Laat uw gegevens achter en wij nemen contact op.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322262B'/%3E%3Cpath d='M32 22 14 38h5v12h26V38h5z' fill='%23FBF7F0'/%3E%3Ccircle cx='32' cy='13' r='5' fill='%23C4501F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22262B;--amber:#C4501F;--amber-d:#A8401A;--cream:#FAF6F0;--card:#fff;--muted:#5E5A55;--line:#E6DDD2;--teal:#A8401A;--bg:var(--cream);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#F3EEE3;--cream:#17191C;--bg:#17191C;--card:#1F2328;--muted:#B8B2AA;--line:#34383E;--amber-d:#F08A5D}}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.logo-t{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo svg{width:36px;height:36px}
+.logo-t{font-size:22px;font-weight:700}.logo-t b{color:var(--amber-d)}
+nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--muted)}nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--muted);font:600 13px Inter,sans-serif;padding:7px 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-block;background:var(--amber);color:#fff;font:600 16px Inter,sans-serif;border:0;border-radius:10px;padding:13px 22px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#D9622B}
+.hide-s{display:inline-block}
+.hero{padding:56px 0 64px;background:radial-gradient(900px 400px at 85% -10%,rgba(196,80,31,.22),transparent)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.eyebrow{display:inline-block;color:var(--teal);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+@media (prefers-color-scheme:dark){.eyebrow{color:#F0A27C}}
+h1{font-size:clamp(34px,5vw,56px);font-weight:700}
+.lead{color:var(--muted);font-size:19px;margin:18px 0 24px;max-width:520px}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checks li::before{content:"✓";color:var(--teal);font-weight:700;margin-right:10px}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 12px 40px rgba(34,38,43,.10)}
+form h2{font-size:24px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:14px;font-weight:500;margin:0 0 12px}
+input,select,textarea{width:100%;margin-top:5px;font:400 16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:11px 12px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.chk{display:flex;gap:10px;font-weight:400;font-size:13px;color:var(--muted)}.chk input{width:auto;margin-top:4px}
+.hp{position:absolute;left:-9999px}
+.msg{margin-top:12px;padding:12px;border-radius:9px;font-size:15px;display:none}
+.msg.ok{display:block;background:rgba(196,80,31,.14)}.msg.err{display:block;background:rgba(200,60,40,.14)}
+.note{font-size:12px;color:var(--muted);margin:10px 0 0}
+section{padding:68px 0}
+section h2.t{font-size:clamp(28px,3.6vw,40px);margin-bottom:34px}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.grid{display:grid;gap:20px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px}
+.alt .card{background:var(--bg)}
+.card h3{font-size:21px;margin-bottom:8px}.card p{margin:0;color:var(--muted);font-size:16px}
+.num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--amber);color:#fff;font:700 18px Fraunces,serif;margin-bottom:14px}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600;font-size:18px}details p{color:var(--muted);margin:10px 0 0}
+.cta{background:var(--ink);color:var(--bg);text-align:center;border-radius:22px;padding:48px 20px}
+.cta h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:20px}
+footer{padding:36px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.g3{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}nav{display:none}}
+@media (max-width:520px){.g4,.row{grid-template-columns:1fr}.hide-s{display:none}section{padding:48px 0}}
+.sky{display:block;width:100%;max-width:520px;margin-top:32px;color:var(--ink);opacity:.9}
+.strip{background:var(--ink);color:var(--bg)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:28px;padding-bottom:28px;text-align:center}
+.strip b{display:block;font:700 34px Fraunces,Georgia,serif;color:var(--amber)}
+.strip span{font-size:14px;opacity:.85}
+.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(34,38,43,.10)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about p{color:var(--muted);margin:0 0 14px}
+.vals{display:grid;gap:14px}
+.val{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;padding:16px 18px}
+.val h3{font-size:18px;margin-bottom:2px}.val p{margin:0;font-size:15px}
+header{box-shadow:0 1px 0 var(--line),0 6px 20px rgba(34,38,43,.04)}
+.btn{box-shadow:0 4px 14px rgba(196,80,31,.35);transition:transform .15s,background .15s}.btn:hover{transform:translateY(-1px)}
+.cta .btn{box-shadow:none}
+@media (max-width:900px){.about{grid-template-columns:1fr}.strip .wrap{grid-template-columns:1fr 1fr}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+@keyframes drift{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+.hero .wrap>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>form{animation-delay:.15s}
+.hero .eyebrow{animation:up .8s both}
+.sky{animation:up 1s .3s both}
+.hero{background-size:120% 100%;animation:drift 9s ease-in-out infinite alternate}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+summary{transition:color .2s}details[open] summary{color:var(--amber-d)}
+details p{animation:up .4s both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top" aria-label="Huurbaken">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#22262B"/><path d="M32 22 14 38h5v12h26V38h5z" fill="#FAF6F0"/><rect x="28" y="40" width="8" height="10" rx="1" fill="#22262B"/><circle class="pulse" cx="32" cy="14" r="4" fill="#C4501F"/><path class="pulse" d="M22 9l-5-3M42 9l5-3M32 4V1" stroke="#C4501F" stroke-width="2.4" stroke-linecap="round"/></svg>
+<span class="logo-t">Huur<b>baken</b></span></a>
+<nav><a href="#how" data-i="n1"></a><a href="#why" data-i="n2"></a><a href="#about" data-i="n4"></a><a href="#faq" data-i="n3"></a></nav>
+<div class="lang" role="group" aria-label="Language"><button data-l="nl">NL</button><button data-l="en">EN</button></div>
+<a class="btn hide-s" href="#contact" data-i="cta"></a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<span class="eyebrow" data-i="eye"></span>
+<h1 data-i="h1"></h1>
+<p class="lead" data-i="sub"></p>
+<ul class="checks"><li data-i="c1"></li><li data-i="c2"></li><li data-i="c3"></li></ul>
+<svg class="sky" viewBox="0 0 520 120" aria-hidden="true" fill="currentColor"><rect x="0" y="112" width="520" height="3" opacity=".25"/><rect x="10" y="60" width="60" height="52" opacity=".18"/><path d="M80 112V62l35-26 35 26v50z" opacity=".55"/><rect x="165" y="28" width="70" height="84" opacity=".85"/><rect x="250" y="48" width="55" height="64" opacity=".4"/><path d="M320 112V64l32-24 32 24v48z" opacity=".7"/><rect x="400" y="36" width="60" height="76" opacity=".3"/><rect x="468" y="70" width="44" height="42" opacity=".18"/><g fill="#C4501F"><rect x="178" y="42" width="10" height="10"/><rect x="198" y="42" width="10" height="10"/><rect x="178" y="62" width="10" height="10"/><rect x="198" y="62" width="10" height="10"/><circle class="pulse" cx="200" cy="14" r="6"/></g></svg>
+</div>
+<form id="contact" novalidate>
+<h2 data-i="ft"></h2>
+<div class="row">
+<label><span data-i="fn"></span><input name="name" autocomplete="name" required></label>
+<label><span data-i="fp"></span><input name="phone" type="tel" autocomplete="tel" required></label>
+</div>
+<label><span data-i="fe"></span><input name="email" type="email" autocomplete="email" required></label>
+<div class="row">
+<label><span data-i="fy"></span><select name="type"><option data-i="ty1"></option><option data-i="ty2"></option><option data-i="ty3"></option><option data-i="ty4"></option></select></label>
+<label><span data-i="fc"></span><input name="city" required></label>
+</div>
+<label><span data-i="fm"></span><textarea name="msg" rows="3"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk"><input type="checkbox" name="consent" required><span data-i="fcn"></span></label>
+<button class="btn" type="submit" style="width:100%" data-i="fs"></button>
+<div class="msg" id="msg" role="status"></div>
+<p class="note" data-i="fnote"></p>
+</form>
+</div></section>
+
+<div class="strip"><div class="wrap">
+<div><b data-count="250" data-suf="+">250+</b><span data-i="st1"></span></div>
+<div><b>24u</b><span data-i="st2"></span></div>
+<div><b data-count="16">16</b><span data-i="st3"></span></div>
+<div><b>0 €</b><span data-i="st4"></span></div>
+</div></div>
+
+<section id="how" class="alt"><div class="wrap">
+<h2 class="t" data-i="hh"></h2>
+<div class="grid g3">
+<div class="card"><div class="num">1</div><h3 data-i="s1h"></h3><p data-i="s1p"></p></div>
+<div class="card"><div class="num">2</div><h3 data-i="s2h"></h3><p data-i="s2p"></p></div>
+<div class="card"><div class="num">3</div><h3 data-i="s3h"></h3><p data-i="s3p"></p></div>
+</div></div></section>
+
+<section id="why"><div class="wrap">
+<h2 class="t" data-i="wh"></h2>
+<div class="grid g4">
+<div class="card"><h3 data-i="w1h"></h3><p data-i="w1p"></p></div>
+<div class="card"><h3 data-i="w2h"></h3><p data-i="w2p"></p></div>
+<div class="card"><h3 data-i="w3h"></h3><p data-i="w3p"></p></div>
+<div class="card"><h3 data-i="w4h"></h3><p data-i="w4p"></p></div>
+</div></div></section>
+
+<section id="about"><div class="wrap about">
+<div><h2 class="t" data-i="ah" style="margin-bottom:18px"></h2><p data-i="ap1"></p><p data-i="ap2"></p></div>
+<div class="vals">
+<div class="val"><div><h3 data-i="v1h"></h3><p data-i="v1p"></p></div></div>
+<div class="val"><div><h3 data-i="v2h"></h3><p data-i="v2p"></p></div></div>
+<div class="val"><div><h3 data-i="v3h"></h3><p data-i="v3p"></p></div></div>
+</div></div></section>
+
+<section id="faq" class="alt"><div class="wrap" style="max-width:800px">
+<h2 class="t" data-i="qh"></h2>
+<details><summary data-i="q1"></summary><p data-i="a1"></p></details>
+<details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+<details><summary data-i="q3"></summary><p data-i="a3"></p></details>
+<details><summary data-i="q4"></summary><p data-i="a4"></p></details>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2 data-i="ch"></h2>
+<a class="btn" href="#contact" data-i="cta"></a>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Huurbaken (<span data-i="demo"></span>)</span><span>Huurbaken GmbH · Musterstraße 1 · 10115 Berlin</span></div></footer>
+
+<script>
+const T={
+nl:{n1:"Werkwijze",n2:"Waarom Huurbaken",n3:"Veelgestelde vragen",cta:"Laat uw gegevens achter",eye:"Directe aankoop · Duitsland",
+h1:"Verkoop uw verhuurde woning, zonder gedoe.",
+sub:"Huurbaken koopt verhuurde woningen en gebouwen rechtstreeks van eigenaren. Geen makelaar, geen bezichtigingen, geen onzekerheid.",
+c1:"Vrijblijvend en kosteloos bod",c2:"Huurders blijven gewoon wonen",c3:"Snelle en transparante afhandeling",
+ft:"Wij nemen contact met u op",fn:"Naam",fp:"Telefoon",fe:"E-mail",fy:"Type object",ty1:"Woning",ty2:"Appartement",ty3:"Woongebouw",ty4:"Meerdere objecten",fc:"Plaats",fm:"Opmerking (optioneel)",
+fcn:"Ik ga akkoord dat Huurbaken mij contacteert over mijn object.",fs:"Verstuur mijn gegevens",
+fok:"Dank u wel! Wij nemen binnen één werkdag contact met u op.",ferr:"Controleer de gemarkeerde velden en vink de toestemming aan.",fnote:"Alleen testgegevens: dit formulier verstuurt niets naar een echte server.",
+hh:"Zo werkt het",s1h:"Laat uw gegevens achter",s1p:"Vul het korte formulier in. Het kost u twee minuten.",s2h:"Persoonlijk gesprek en bod",s2p:"Wij bellen u, bekijken de huurstukken en doen een eerlijk bod.",s3h:"Akkoord? Notaris en uitbetaling",s3p:"Wij regelen de afhandeling met de notaris. U ontvangt uw geld.",
+wh:"Waarom eigenaren voor ons kiezen",w1h:"Rechtstreeks",w1p:"U praat met de koper zelf, zonder tussenpersonen.",w2h:"Verhuurd is prima",w2p:"Wij kopen met huurders erin; zij worden niet gestoord.",w3h:"Zekerheid",w3p:"Een helder bod en een vaste afspraak over de datum.",w4h:"Zorgvuldig",w4p:"Wij blijven een betrouwbare verhuurder voor uw huurders.",
+qh:"Veelgestelde vragen",q1:"Wat kost het om een bod aan te vragen?",a1:"Niets. Het bod is gratis en geheel vrijblijvend.",q2:"Wat voor objecten kopen jullie?",a2:"Verhuurde woningen, appartementen en woongebouwen in Duitsland, van één object tot een portefeuille.",q3:"Wat gebeurt er met mijn huurders?",a3:"Bestaande huurovereenkomsten blijven ongewijzigd van kracht.",q4:"Hoe snel krijg ik reactie?",a4:"Meestal binnen één werkdag nemen wij telefonisch of per e-mail contact op.",
+ch:"Klaar voor een eerlijk bod?",demo:"fictief bedrijf, testsite",n4:"Over ons",st1:"objecten gekocht (testdata)",st2:"reactietijd",st3:"Duitse deelstaten",st4:"kosten voor een bod",ah:"Een koper waar u op kunt bouwen",ap1:"Huurbaken is opgericht om eigenaren van verhuurd vastgoed een eenvoudige, eerlijke route naar verkoop te bieden. U praat met ons team, niet met een keten van tussenpersonen.",ap2:"Wij kopen om te behouden. Daarom zorgen wij goed voor uw gebouw en uw huurders, ook na de overdracht.",v1h:"Eerlijk",v1p:"Heldere voorwaarden, geen verborgen kosten.",v2h:"Respectvol",v2p:"Huurders worden netjes geïnformeerd en blijven welkom.",v3h:"Betrouwbaar",v3p:"Vaste afspraken en een persoonlijk aanspreekpunt."},
+en:{n1:"How it works",n2:"Why Huurbaken",n3:"FAQ",cta:"Leave your details",eye:"Direct purchase · Germany",
+h1:"Sell your rented property, without the hassle.",
+sub:"Huurbaken buys rented homes and buildings directly from their owners. No agent, no viewings, no uncertainty.",
+c1:"Free, no-obligation offer",c2:"Tenants simply stay where they are",c3:"Fast and transparent process",
+ft:"We’ll get back to you",fn:"Name",fp:"Phone",fe:"Email",fy:"Property type",ty1:"House",ty2:"Apartment",ty3:"Residential building",ty4:"Multiple properties",fc:"City",fm:"Message (optional)",
+fcn:"I agree that Huurbaken may contact me about my property.",fs:"Send my details",
+fok:"Thank you! We’ll contact you within one working day.",ferr:"Please check the highlighted fields and tick the consent box.",fnote:"Test data only: this form does not send anything to a real server.",
+hh:"How it works",s1h:"Leave your details",s1p:"Fill in the short form. It takes two minutes.",s2h:"Personal call and offer",s2p:"We call you, review the rental documents and make a fair offer.",s3h:"Agree? Notary and payout",s3p:"We handle the notary process. You receive your money.",
+wh:"Why owners choose us",w1h:"Direct",w1p:"You talk to the buyer yourself, with no middlemen.",w2h:"Rented is fine",w2p:"We buy with tenants in place; they are not disturbed.",w3h:"Certainty",w3p:"A clear offer and a fixed agreement on the date.",w4h:"Responsible",w4p:"We remain a reliable landlord for your tenants.",
+qh:"Frequently asked questions",q1:"What does it cost to request an offer?",a1:"Nothing. The offer is free and entirely non-binding.",q2:"What properties do you buy?",a2:"Rented houses, apartments and residential buildings in Germany, from a single unit to a portfolio.",q3:"What happens to my tenants?",a3:"Existing tenancy agreements continue unchanged.",q4:"How quickly will I hear back?",a4:"Usually within one working day by phone or email.",
+ch:"Ready for a fair offer?",demo:"fictional company, test site",n4:"About us",st1:"properties bought (test data)",st2:"response time",st3:"German federal states",st4:"cost to get an offer",ah:"A buyer you can rely on",ap1:"Huurbaken was founded to give owners of rented property a simple, fair route to selling. You talk to our team, not to a chain of middlemen.",ap2:"We buy to keep. That is why we look after your building and your tenants, even after the handover.",v1h:"Fair",v1p:"Clear terms, no hidden costs.",v2h:"Respectful",v2p:"Tenants are informed properly and remain welcome.",v3h:"Dependable",v3p:"Fixed agreements and a personal point of contact."}};
+let L="nl";
+try{const s=localStorage.getItem("hb-lang");if(s==="en"||s==="nl")L=s}catch(e){}
+function setLang(l){L=l;document.documentElement.lang=l;
+document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[l][e.dataset.i]);
+document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+document.title=l==="nl"?"Huurbaken – Wij kopen verhuurde woningen":"Huurbaken – We buy rented property";
+try{localStorage.setItem("hb-lang",l)}catch(e){}}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(L);
+(function(){
+if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+document.documentElement.classList.add("js");
+function count(c){const n=+c.dataset.count,suf=c.dataset.suf||"",t0=performance.now();(function tick(t){const p=Math.min((t-t0)/1200,1);c.textContent=Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(tick)})(t0)}
+document.querySelectorAll(".card,.val,.strip .wrap>div,details,.cta,section h2.t").forEach((e,i)=>{e.classList.add("reveal");e.style.setProperty("--d",(i%4)*0.1+"s")});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;e.classList.add("in");io.unobserve(e);const c=e.querySelector("[data-count]");if(c)count(c);setTimeout(()=>{e.classList.remove("reveal","in");e.style.removeProperty("--d")},1100)}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+})();
+const f=document.getElementById("contact"),m=document.getElementById("msg");
+f.addEventListener("submit",e=>{e.preventDefault();
+if(f.website.value)return;
+const ok=f.name.value.trim()&&f.phone.value.trim()&&f.city.value.trim()&&/^\S+@\S+\.\S+$/.test(f.email.value)&&f.consent.checked;
+m.className="msg "+(ok?"ok":"err");m.textContent=T[L][ok?"fok":"ferr"];
+if(ok)f.reset()});
+</script>
+</body>
+</html>
